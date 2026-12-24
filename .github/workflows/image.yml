@@ -1,0 +1,20 @@
+name: image
+on: [push, workflow_dispatch]
+permissions: {contents: read, packages: write}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with: {registry: ghcr.io, username: "${{ github.actor }}", password: "${{ secrets.GITHUB_TOKEN }}"}
+      - uses: docker/build-push-action@v6
+        with: {context: ., push: true, tags: "ghcr.io/valeskini/reitstall:${{ github.sha }}"}
+      - uses: actions/checkout@v4
+        with: {repository: valeskini/k8s, token: "${{ secrets.K8S_TOKEN }}", path: k8s}
+      - working-directory: k8s/reitstall
+        run: |
+          kustomize edit set image ghcr.io/valeskini/reitstall=ghcr.io/valeskini/reitstall:${{ github.sha }}
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git diff --quiet || { git commit -am "reitstall ${{ github.sha }}" && git push; }
