@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useLayoutEffect } from "react";
 import { TransitionGroup, CSSTransition } from "react-transition-group";
 import Impressum from "../Impressum/Impressum";
 import Datenschutz from "../Impressum/Datenschutz";
@@ -26,6 +26,10 @@ import {
 const Switch = () => {
   const location = useLocation();
 
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
+
   return (
     <div className="content">
       <TransitionGroup>
@@ -33,51 +37,39 @@ const Switch = () => {
           <RouterSwitch location={location}>
             <Route path="/" exact>
               <Home />
-              {window.scrollTo(0, 0)}
             </Route>
             <Route path="/ÜberMich">
               <UberMich />
-              {window.scrollTo(0, 0)}
             </Route>
             <Route path="/Reitweise">
               <Reitweise />
-              {window.scrollTo(0, 0)}
             </Route>
             <Route path="/Haltung">
               <Haltung />
-              {window.scrollTo(0, 0)}
             </Route>
             <Route path="/Reitunterricht">
               <Reitunterricht />
-              {window.scrollTo(0, 0)}
             </Route>
             {/* <Route path="/Ferienlager">
               <Ferienlager />
-              {window.scrollTo(0, 0)}
             </Route> */}
             {/* <Route path="/FerienlagerFürFortgeschrittene">
               <FerienlagerFürFortgeschrittene />
-              {window.scrollTo(0, 0)}
             </Route> */}
             <Route path="/Kontakt">
               <Kontakt />
-              {window.scrollTo(0, 0)}
             </Route>
             {/* <Route path="/AbHofVerkauf">
               <AbHofVerkauf />
-              {window.scrollTo(0, 0)}
             </Route> */}
             <Route path="/Impressum">
               <Impressum />
-              {window.scrollTo(0, 0)}
             </Route>
             <Route path="/Datenschutz">
               <Datenschutz />
-              {window.scrollTo(0, 0)}
             </Route>
             <Route path="*">
               <NotFound />
-              {window.scrollTo(0, 0)}
             </Route>
           </RouterSwitch>
         </CSSTransition>
